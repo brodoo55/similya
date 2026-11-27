@@ -1,255 +1,63 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>SIMILYA — Admin</title>
-
+<title>ساكن القلب — لوحة التحكم</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-*{
-  box-sizing:border-box;
-}
-
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:#f6f5f2;
-  color:#222;
-}
-
-header{
-  background:#fff;
-  border-bottom:1px solid #ddd;
-  padding:18px 20px;
-}
-
-.header-inner{
-  max-width:1100px;
-  margin:auto;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-
-.logo{
-  font-size:24px;
-  font-weight:700;
-  letter-spacing:3px;
-}
-
-.header-right{
-  display:flex;
-  gap:10px;
-  align-items:center;
-}
-
-button{
-  border:0;
-  cursor:pointer;
-}
-
-.logout{
-  background:#222;
-  color:#fff;
-  padding:10px 16px;
-  border-radius:8px;
-}
-
-.container{
-  max-width:1100px;
-  margin:30px auto;
-  padding:0 20px;
-}
-
-h1{
-  margin-bottom:25px;
-  font-weight:500;
-}
-
-.login-box,
-.form-box,
-.product{
-  background:#fff;
-  border:1px solid #ddd;
-  border-radius:12px;
-  padding:22px;
-}
-
-.login-box{
-  max-width:450px;
-  margin:80px auto;
-}
-
-input,
-textarea,
-select{
-  width:100%;
-  padding:12px;
-  border:1px solid #ccc;
-  border-radius:8px;
-  margin-top:7px;
-  margin-bottom:15px;
-  font-size:15px;
-}
-
-textarea{
-  min-height:100px;
-  resize:vertical;
-}
-
-label{
-  font-size:14px;
-  font-weight:600;
-}
-
-.primary{
-  width:100%;
-  padding:13px;
-  border-radius:8px;
-  background:#222;
-  color:#fff;
-  font-weight:700;
-  font-size:15px;
-}
-
-.message{
-  margin-top:15px;
-  color:#b00020;
-  font-size:14px;
-}
-
-.form-title{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:20px;
-}
-
-.form-title h2{
-  margin:0;
-  font-size:22px;
-  font-weight:500;
-}
-
-.cancel{
-  background:#eee;
-  padding:9px 14px;
-  border-radius:7px;
-}
-
-.products{
-  margin-top:30px;
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:20px;
-}
-
-.product{
-  display:flex;
-  gap:18px;
-}
-
-.product img{
-  width:130px;
-  height:130px;
-  object-fit:cover;
-  border-radius:9px;
-  background:#eee;
-}
-
-.product-info{
-  flex:1;
-}
-
-.product-name{
-  font-size:18px;
-  font-weight:700;
-  margin-bottom:7px;
-}
-
-.product-price{
-  font-size:18px;
-  font-weight:700;
-  margin:8px 0;
-}
-
-.category{
-  font-size:12px;
-  color:#8f6d4d;
-  font-weight:700;
-  text-transform:uppercase;
-}
-
-.actions{
-  display:flex;
-  gap:8px;
-  margin-top:12px;
-}
-
-.edit{
-  background:#222;
-  color:#fff;
-  padding:8px 13px;
-  border-radius:7px;
-}
-
-.delete{
-  background:#eee;
-  color:#b00020;
-  padding:8px 13px;
-  border-radius:7px;
-}
-
-.add{
-  background:#222;
-  color:#fff;
-  padding:12px 18px;
-  border-radius:8px;
-  font-weight:700;
-}
-
-.hidden{
-  display:none;
-}
-
-.group-help{
-  font-size:12px;
-  color:#777;
-  margin-top:-8px;
-  margin-bottom:15px;
-}
-
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:#f6f5f2;color:#222}
+header{background:#fff;border-bottom:1px solid #ddd;padding:16px 20px}
+.header-inner{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:22px;font-weight:800}
+.header-right{display:flex;gap:8px;align-items:center}
+button{border:0;cursor:pointer;font-family:inherit}
+.container{max-width:1100px;margin:25px auto;padding:0 16px}
+.login-box,.panel,.product,.review{background:#fff;border:1px solid #ddd;border-radius:13px;padding:20px}
+.login-box{max-width:430px;margin:75px auto}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;margin-top:7px;margin-bottom:14px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+label{font-size:14px;font-weight:700}
+.primary,.add{background:#222;color:#fff;padding:12px 17px;border-radius:8px;font-weight:700}
+.primary{width:100%}
+.logout{background:#222;color:#fff;padding:10px 14px;border-radius:8px}
+.message{margin-top:12px;font-size:14px;color:#a12626;overflow-wrap:anywhere}
+.success{color:#16733a}
+.hidden{display:none!important}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{background:#e9e6e0;padding:11px 16px;border-radius:9px;font-weight:700}
+.tab.active{background:#1f6b3a;color:#fff}
+.section{display:none}
+.section.active{display:block}
+.panel{margin-bottom:22px}
+.panel h2{margin-top:0;font-size:21px}
+.help{font-size:13px;color:#777;line-height:1.7;margin-top:-7px;margin-bottom:14px}
+.preview{max-width:100%;max-height:260px;display:block;border-radius:10px;margin:10px 0}
+.products,.reviews{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:18px}
+.product{display:flex;gap:14px}
+.product img{width:115px;height:120px;object-fit:cover;border-radius:9px}
+.product-info{flex:1;min-width:0}
+.product-name{font-weight:800;font-size:17px}
+.product-price{font-weight:800;margin:8px 0}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.edit,.delete,.toggle{padding:9px 12px;border-radius:7px;font-weight:700}
+.edit{background:#222;color:#fff}
+.delete{background:#f2dddd;color:#a12626}
+.toggle{background:#e8eee8;color:#216638}
+.review{overflow-wrap:anywhere}
+.review-name{font-weight:800;font-size:17px}
+.stars{color:#bd9142;font-size:21px;letter-spacing:2px;margin:7px 0}
+.review-date{font-size:12px;color:#888;margin-bottom:9px}
+.review-comment{line-height:1.7;white-space:pre-wrap}
+.status{font-size:12px;color:#777;margin-top:8px}
 @media(max-width:700px){
-
-  .products{
-    grid-template-columns:1fr;
-  }
-
-  .product{
-    flex-direction:column;
-  }
-
-  .product img{
-    width:100%;
-    height:220px;
-  }
-
-  .header-inner{
-    flex-direction:column;
-    align-items:stretch;
-  }
-
-  .header-right{
-    justify-content:stretch;
-  }
-
-  .header-right button{
-    flex:1;
-  }
+.header-inner{align-items:stretch;flex-direction:column}
+.header-right button{flex:1}
+.products,.reviews{grid-template-columns:1fr}
+.product{flex-direction:column}
+.product img{width:100%;height:190px}
 }
 </style>
 </head>
@@ -257,1064 +65,496 @@ label{
 <body>
 
 <header>
-
 <div class="header-inner">
-
-<div class="logo">
-SIMILYA ADMIN
-</div>
-
+<div class="logo">ساكن القلب | ADMIN</div>
 <div class="header-right">
-
-<button
-class="add"
-onclick="showForm()">
-+ Ajouter produit
-</button>
-
-<button
-class="logout"
-onclick="logout()">
-Déconnexion
-</button>
-
+<button class="logout hidden" id="logoutBtn" onclick="logout()">تسجيل الخروج</button>
 </div>
-
 </div>
-
 </header>
 
-
-<div
-id="loginPage"
-class="container">
-
+<div id="loginPage" class="container">
 <div class="login-box">
-
-<h1>
-Connexion Admin
-</h1>
-
-<label>
-Email
-</label>
-
-<input
-id="loginEmail"
-type="email"
-placeholder="Votre email"
->
-
-<label>
-Mot de passe
-</label>
-
-<input
-id="loginPassword"
-type="password"
-placeholder="Votre mot de passe"
->
-
-<button
-class="primary"
-onclick="login()">
-Se connecter
-</button>
-
-<div
-id="loginMessage"
-class="message">
+<h1>دخول المدير</h1>
+<label>البريد الإلكتروني</label>
+<input id="loginEmail" type="email" placeholder="البريد الإلكتروني">
+<label>كلمة المرور</label>
+<input id="loginPassword" type="password" placeholder="كلمة المرور">
+<button class="primary" onclick="login()">تسجيل الدخول</button>
+<div id="loginMessage" class="message"></div>
+</div>
 </div>
 
+<div id="adminPage" class="container hidden">
+
+<div class="tabs">
+<button class="tab active" onclick="showTab('productsSection',this)">المنتجات</button>
+<button class="tab" onclick="showTab('adsSection',this)">الإعلانات</button>
+<button class="tab" onclick="showTab('reviewsSection',this)">تقييمات الزبناء</button>
 </div>
 
+<!-- PRODUCTS -->
+<section id="productsSection" class="section active">
+
+<div class="panel">
+<h2 id="productFormTitle">إضافة منتج</h2>
+<input id="productId" type="hidden">
+
+<label>اسم المنتج</label>
+<input id="name" placeholder="اسم المنتج">
+
+<label>الثمن الأصلي (DH)</label>
+<input id="price" type="number" step="0.01">
+
+<label>الثمن بعد التخفيض (اختياري)</label>
+<input id="salePrice" type="number" step="0.01">
+
+<label>المجموعة</label>
+<input id="category" placeholder="مثلاً: Parfums">
+
+<label>الحجم</label>
+<input id="size" placeholder="مثلاً: 50 ml">
+
+<label>صورة المنتج</label>
+<input id="imageFile" type="file" accept="image/*">
+<input id="imageUrl" type="hidden">
+<img id="productPreview" class="preview hidden" alt="معاينة المنتج">
+
+<label>المميزات — كل ميزة في سطر</label>
+<textarea id="benefits" placeholder="ميزة أولى&#10;ميزة ثانية"></textarea>
+
+<button class="primary" onclick="saveProduct()">حفظ المنتج</button>
+<button class="toggle" style="margin-top:9px" onclick="resetProductForm()">إفراغ الخانات</button>
+<div id="productMessage" class="message"></div>
 </div>
 
+<div class="panel">
+<h2>المنتجات الحالية</h2>
+<button class="toggle" onclick="loadProducts()">تحديث المنتجات</button>
+<div id="products" class="products">جاري التحميل...</div>
+</div>
+</section>
 
-<div
-id="adminPage"
-class="container hidden">
+<!-- ADS -->
+<section id="adsSection" class="section">
+<div class="panel">
+<h2>إدارة الإعلان</h2>
+<p class="help">يمكنك إضافة صورة إشهارية أو فيديو. لن يظهر الإعلان في الموقع إذا لم يكن مفعلاً.</p>
 
+<label>اختيار صورة أو فيديو</label>
+<input id="adFile" type="file" accept="image/*,video/mp4,video/webm,video/ogg">
 
-<div
-id="formBox"
-class="form-box hidden">
-
-<div class="form-title">
-
-<h2 id="formTitle">
-Ajouter un produit
-</h2>
-
-<button
-class="cancel"
-onclick="hideForm()">
-Annuler
-</button>
-
+<div id="adPreviewBox" class="hidden">
+<img id="adImagePreview" class="preview hidden" alt="معاينة الإعلان">
+<video id="adVideoPreview" class="preview hidden" controls playsinline></video>
 </div>
 
+<div id="currentAd" class="help">جاري تحميل الإعلان...</div>
+<div id="adMessage" class="message"></div>
 
-<input
-id="productId"
-type="hidden"
->
-
-
-<label>
-Nom du produit
-</label>
-
-<input
-id="name"
-type="text"
-placeholder="Ex: Crème solaire SPF 50+"
->
-
-
-<label>
-Prix original (DH)
-</label>
-
-<input
-id="price"
-type="number"
-step="0.01"
-placeholder="190"
->
-
-
-<label>
-Prix promotionnel (DH) — optionnel
-</label>
-
-<input
-id="salePrice"
-type="number"
-step="0.01"
-placeholder="170"
->
-
-<div class="group-help">
-Laisser vide si le produit n'est pas en promotion.
+<button class="primary" onclick="saveAd()">رفع وحفظ الإعلان</button>
+<button class="toggle" style="margin-top:9px" onclick="toggleAd()">إظهار / إخفاء الإعلان</button>
+<button class="delete" style="margin-top:9px" onclick="deleteAd()">حذف الإعلان</button>
 </div>
+</section>
 
-
-<label>
-Groupe du produit
-</label>
-
-<input
-id="category"
-type="text"
-placeholder="Ex: Crèmes"
->
-
-<div class="group-help">
-C'est ce groupe qui sera utilisé sur la page principale.
-Exemples : Crèmes, Parfums, Cheveux, Visage, Hygiène...
+<!-- REVIEWS -->
+<section id="reviewsSection" class="section">
+<div class="panel">
+<h2>آراء وتقييمات الزبناء</h2>
+<p class="help">يمكنك إظهار التقييم أو إخفاؤه أو حذفه نهائياً. التقييمات الجديدة تظهر للزوار مباشرة.</p>
+<button class="toggle" onclick="loadReviews()">تحديث التقييمات</button>
+<div id="reviewsMessage" class="message"></div>
+<div id="reviews" class="reviews">جاري تحميل التقييمات...</div>
 </div>
-
-
-<label>
-Volume / taille
-</label>
-
-<input
-id="size"
-type="text"
-placeholder="50 ml"
->
-
-
-<label>
-Image du produit
-</label>
-
-<input
-id="imageFile"
-type="file"
-accept="image/*"
->
-
-<input
-id="imageUrl"
-type="hidden"
->
-
-<div
-id="imagePreview"
-style="margin:8px 0 15px;display:none">
-
-<img
-id="previewImage"
-src=""
-alt="Aperçu"
-style="max-width:180px;max-height:180px;object-fit:cover;border-radius:9px;border:1px solid #ddd"
->
+</section>
 
 </div>
-
-
-<label>
-Avantages — un avantage par ligne
-</label>
-
-<textarea
-id="benefits"
-placeholder="Protection UV large spectre&#10;Hydrate la peau&#10;Prévient le vieillissement"
-></textarea>
-
-
-<button
-class="primary"
-onclick="saveProduct()">
-Enregistrer
-</button>
-
-<div
-id="formMessage"
-class="message">
-</div>
-
-</div>
-
-
-<div
-class="form-title"
-style="margin-top:30px">
-
-<h1>
-Produits
-</h1>
-
-</div>
-
-
-<div
-id="products"
-class="products">
-Chargement...
-</div>
-
-
-</div>
-
 
 <script>
+const SUPABASE_URL="https://kjrgjmcjpkoxnnccanip.supabase.co";
+const SUPABASE_KEY="sb_publishable_aHnsiRvjTjfOlVYfd6vS3w_VqFL0gKd";
+const ADMIN_EMAIL="brahimouhsouni123@gmail.com";
 
-const SUPABASE_URL =
-"https://kjrgjmcjpkoxnnccanip.supabase.co";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const SUPABASE_KEY =
-"sb_publishable_aHnsiRvjTjfOlVYfd6vS3w_VqFL0gKd";
+let currentAdData=null;
+let selectedAdFile=null;
+let selectedProductFile=null;
 
-const supabaseClient =
-window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-
-/* =========================
-   SESSION
-========================= */
-
-async function checkSession(){
-
-  const {
-    data:{
-      session
-    }
-  } =
-  await supabaseClient.auth.getSession();
-
-  if(session){
-    showAdmin();
-  }else{
-    showLogin();
-  }
+function el(id){return document.getElementById(id)}
+function msg(id,text,success=false){
+el(id).textContent=text;
+el(id).className="message"+(success?" success":"");
+}
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+}[c]));
 }
 
+function showTab(id,button){
+document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
+document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+el(id).classList.add("active");
+button.classList.add("active");
+
+if(id==="adsSection")loadAd();
+if(id==="reviewsSection")loadReviews();
+if(id==="productsSection")loadProducts();
+}
 
 function showLogin(){
-
-  document
-  .getElementById("loginPage")
-  .classList.remove("hidden");
-
-  document
-  .getElementById("adminPage")
-  .classList.add("hidden");
+el("loginPage").classList.remove("hidden");
+el("adminPage").classList.add("hidden");
+el("logoutBtn").classList.add("hidden");
 }
 
-
-function showAdmin(){
-
-  document
-  .getElementById("loginPage")
-  .classList.add("hidden");
-
-  document
-  .getElementById("adminPage")
-  .classList.remove("hidden");
-
-  loadProducts();
+async function showAdmin(){
+el("loginPage").classList.add("hidden");
+el("adminPage").classList.remove("hidden");
+el("logoutBtn").classList.remove("hidden");
+await loadProducts();
 }
 
-
-/* =========================
-   LOGIN
-========================= */
+async function checkSession(){
+const {data,error}=await db.auth.getSession();
+if(error||!data.session){
+showLogin();
+return;
+}
+const email=data.session.user.email||"";
+if(email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
+await db.auth.signOut();
+msg("loginMessage","هذا الحساب غير مسموح له بالدخول.");
+showLogin();
+return;
+}
+showAdmin();
+}
 
 async function login(){
-
-  const email =
-  document
-  .getElementById("loginEmail")
-  .value
-  .trim();
-
-  const password =
-  document
-  .getElementById("loginPassword")
-  .value;
-
-  const message =
-  document
-  .getElementById("loginMessage");
-
-  message.textContent="";
-
-  if(!email || !password){
-
-    message.textContent =
-    "Veuillez remplir les deux champs.";
-
-    return;
-  }
-
-  const {
-    error
-  } =
-  await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if(error){
-
-    message.textContent =
-    "Email ou mot de passe incorrect.";
-
-    console.error(error);
-
-    return;
-  }
-
-  showAdmin();
+msg("loginMessage","");
+const email=el("loginEmail").value.trim();
+const password=el("loginPassword").value;
+if(!email||!password){
+msg("loginMessage","أدخل البريد الإلكتروني وكلمة المرور.");
+return;
 }
-
+if(email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
+msg("loginMessage","هذا البريد الإلكتروني غير مسموح له بالدخول.");
+return;
+}
+const {data,error}=await db.auth.signInWithPassword({email,password});
+if(error){
+msg("loginMessage","تعذر تسجيل الدخول. تحقق من البيانات.");
+console.error(error);
+return;
+}
+if((data.user.email||"").toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
+await db.auth.signOut();
+msg("loginMessage","هذا الحساب غير مسموح له بالدخول.");
+return;
+}
+showAdmin();
+}
 
 async function logout(){
-
-  await supabaseClient.auth.signOut();
-
-  showLogin();
+await db.auth.signOut();
+showLogin();
 }
 
+/* PRODUCTS */
 
-/* =========================
-   FORMULAIRE
-========================= */
-
-function showForm(product=null){
-
-  document
-  .getElementById("formBox")
-  .classList.remove("hidden");
-
-  document
-  .getElementById("formMessage")
-  .textContent="";
-
-
-  if(product){
-
-    document
-    .getElementById("formTitle")
-    .textContent =
-    "Modifier le produit";
-
-    document
-    .getElementById("productId")
-    .value =
-    product.id;
-
-    document
-    .getElementById("name")
-    .value =
-    product.name || "";
-
-    document
-    .getElementById("price")
-    .value =
-    product.price || "";
-
-    document
-    .getElementById("salePrice")
-    .value =
-    product.sale_price ?? "";
-
-    document
-    .getElementById("category")
-    .value =
-    product.category || "";
-
-    document
-    .getElementById("size")
-    .value =
-    product.size || "";
-
-    document
-    .getElementById("imageUrl")
-    .value =
-    product.image_url || "";
-
-    document
-    .getElementById("imageFile")
-    .value="";
-
-    showImagePreview(
-      product.image_url || ""
-    );
-
-    document
-    .getElementById("benefits")
-    .value =
-    Array.isArray(product.benefits)
-    ? product.benefits.join("\n")
-    : "";
-
-  }else{
-
-    document
-    .getElementById("formTitle")
-    .textContent =
-    "Ajouter un produit";
-
-    document
-    .getElementById("productId")
-    .value="";
-
-    document
-    .getElementById("name")
-    .value="";
-
-    document
-    .getElementById("price")
-    .value="";
-
-    document
-    .getElementById("salePrice")
-    .value="";
-
-    document
-    .getElementById("category")
-    .value="";
-
-    document
-    .getElementById("size")
-    .value="";
-
-    document
-    .getElementById("imageUrl")
-    .value="";
-
-    document
-    .getElementById("imageFile")
-    .value="";
-
-    showImagePreview("");
-
-    document
-    .getElementById("benefits")
-    .value="";
-  }
-
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
-  });
+function resetProductForm(){
+el("productId").value="";
+el("name").value="";
+el("price").value="";
+el("salePrice").value="";
+el("category").value="";
+el("size").value="";
+el("imageUrl").value="";
+el("imageFile").value="";
+el("benefits").value="";
+el("productPreview").src="";
+el("productPreview").classList.add("hidden");
+el("productFormTitle").textContent="إضافة منتج";
+selectedProductFile=null;
+msg("productMessage","");
 }
 
-
-function hideForm(){
-
-  document
-  .getElementById("formBox")
-  .classList.add("hidden");
+el("imageFile").addEventListener("change",()=>{
+const file=el("imageFile").files[0];
+selectedProductFile=file||null;
+if(!file)return;
+if(!file.type.startsWith("image/")||file.size>5*1024*1024){
+alert("اختر صورة أقل من 5 ميغابايت.");
+el("imageFile").value="";
+selectedProductFile=null;
+return;
 }
-
-
-/* =========================
-   IMAGE
-========================= */
+el("productPreview").src=URL.createObjectURL(file);
+el("productPreview").classList.remove("hidden");
+});
 
 async function uploadProductImage(file){
-
-  if(!file){
-    return "";
-  }
-
-  if(!file.type.startsWith("image/")){
-
-    throw new Error(
-      "Veuillez sélectionner une image."
-    );
-  }
-
-  if(file.size > 5 * 1024 * 1024){
-
-    throw new Error(
-      "L'image doit faire moins de 5 Mo."
-    );
-  }
-
-  const extension =
-  file.name
-  .split(".")
-  .pop()
-  .toLowerCase() || "jpg";
-
-  const filePath =
-  "products/" +
-  crypto.randomUUID() +
-  "." +
-  extension;
-
-  const {
-    error:uploadError
-  } =
-  await supabaseClient
-  .storage
-  .from("product-images")
-  .upload(
-    filePath,
-    file,
-    {
-      cacheControl:"3600",
-      upsert:false,
-      contentType:file.type
-    }
-  );
-
-  if(uploadError){
-    throw uploadError;
-  }
-
-  const {
-    data
-  } =
-  supabaseClient
-  .storage
-  .from("product-images")
-  .getPublicUrl(filePath);
-
-  return data.publicUrl;
+const ext=(file.name.split(".").pop()||"jpg").toLowerCase();
+const path="products/"+crypto.randomUUID()+"."+ext;
+const {error}=await db.storage.from("product-images").upload(path,file,{
+upsert:false,contentType:file.type,cacheControl:"3600"
+});
+if(error)throw error;
+return db.storage.from("product-images").getPublicUrl(path).data.publicUrl;
 }
-
-
-function showImagePreview(url){
-
-  const preview =
-  document.getElementById(
-    "imagePreview"
-  );
-
-  const image =
-  document.getElementById(
-    "previewImage"
-  );
-
-  if(url){
-
-    image.src=url;
-
-    preview.style.display =
-    "block";
-
-  }else{
-
-    image.src="";
-
-    preview.style.display =
-    "none";
-  }
-}
-
-
-document
-.getElementById("imageFile")
-.addEventListener(
-  "change",
-  function(){
-
-    const file =
-    this.files[0];
-
-    if(!file){
-      return;
-    }
-
-    if(!file.type.startsWith("image/")){
-
-      alert(
-        "Veuillez sélectionner une image."
-      );
-
-      this.value="";
-
-      showImagePreview("");
-
-      return;
-    }
-
-    if(file.size > 5 * 1024 * 1024){
-
-      alert(
-        "L'image doit faire moins de 5 Mo."
-      );
-
-      this.value="";
-
-      showImagePreview("");
-
-      return;
-    }
-
-    const url =
-    URL.createObjectURL(file);
-
-    showImagePreview(url);
-  }
-);
-
-
-/* =========================
-   SAVE PRODUCT
-========================= */
 
 async function saveProduct(){
-
-  const message =
-  document.getElementById(
-    "formMessage"
-  );
-
-  message.textContent="";
-
-
-  const id =
-  document.getElementById(
-    "productId"
-  ).value;
-
-
-  const name =
-  document.getElementById(
-    "name"
-  ).value.trim();
-
-
-  const price =
-  Number(
-    document.getElementById(
-      "price"
-    ).value
-  );
-
-
-  const salePriceRaw =
-  document.getElementById(
-    "salePrice"
-  ).value.trim();
-
-
-  const sale_price =
-  salePriceRaw === ""
-  ? null
-  : Number(salePriceRaw);
-
-
-  const category =
-  document.getElementById(
-    "category"
-  ).value.trim();
-
-
-  const size =
-  document.getElementById(
-    "size"
-  ).value.trim();
-
-
-  let image_url =
-  document.getElementById(
-    "imageUrl"
-  ).value.trim();
-
-
-  const imageFile =
-  document.getElementById(
-    "imageFile"
-  ).files[0];
-
-
-  const benefits =
-  document.getElementById(
-    "benefits"
-  ).value
-  .split("\n")
-  .map(x => x.trim())
-  .filter(Boolean);
-
-
-  if(!name || !price){
-
-    message.textContent =
-    "Le nom et le prix original sont obligatoires.";
-
-    return;
-  }
-
-
-  if(
-    sale_price !== null &&
-    (
-      !Number.isFinite(sale_price) ||
-      sale_price <= 0 ||
-      sale_price >= price
-    )
-  ){
-
-    message.textContent =
-    "Le prix promotionnel doit être inférieur au prix original.";
-
-    return;
-  }
-
-
-  if(
-    !id &&
-    !imageFile &&
-    !image_url
-  ){
-
-    message.textContent =
-    "Veuillez sélectionner une image.";
-
-    return;
-  }
-
-
-  try{
-
-    if(imageFile){
-
-      message.textContent =
-      "Téléversement de l'image...";
-
-      image_url =
-      await uploadProductImage(
-        imageFile
-      );
-    }
-
-  }catch(error){
-
-    console.error(error);
-
-    message.textContent =
-    "Erreur image : " +
-    error.message;
-
-    return;
-  }
-
-
-  const product = {
-
-    name,
-
-    price,
-
-    sale_price,
-
-    category,
-
-    size,
-
-    image_url,
-
-    benefits,
-
-    active:true
-  };
-
-
-  let result;
-
-
-  if(id){
-
-    result =
-    await supabaseClient
-    .from("products")
-    .update(product)
-    .eq("id",id);
-
-  }else{
-
-    result =
-    await supabaseClient
-    .from("products")
-    .insert(product);
-  }
-
-
-  if(result.error){
-
-    console.error(result.error);
-
-    message.textContent =
-    "Erreur : " +
-    result.error.message;
-
-    return;
-  }
-
-
-  hideForm();
-
-  loadProducts();
+msg("productMessage","");
+const id=el("productId").value;
+const name=el("name").value.trim();
+const price=Number(el("price").value);
+const saleRaw=el("salePrice").value.trim();
+const sale_price=saleRaw===""?null:Number(saleRaw);
+let image_url=el("imageUrl").value.trim();
+
+if(!name||!Number.isFinite(price)||price<=0){
+msg("productMessage","أدخل اسم المنتج وثمناً صحيحاً.");
+return;
 }
-
-
-/* =========================
-   PRODUCTS
-========================= */
+if(sale_price!==null&&(!Number.isFinite(sale_price)||sale_price<=0||sale_price>=price)){
+msg("productMessage","ثمن التخفيض يجب أن يكون أقل من الثمن الأصلي.");
+return;
+}
+if(!id&&!selectedProductFile&&!image_url){
+msg("productMessage","اختر صورة المنتج.");
+return;
+}
+try{
+if(selectedProductFile){
+msg("productMessage","جاري رفع الصورة...");
+image_url=await uploadProductImage(selectedProductFile);
+}
+const product={
+name,price,sale_price,
+category:el("category").value.trim(),
+size:el("size").value.trim(),
+image_url,
+benefits:el("benefits").value.split("\n").map(x=>x.trim()).filter(Boolean),
+active:true
+};
+let result=id
+?await db.from("products").update(product).eq("id",id)
+:await db.from("products").insert(product);
+if(result.error)throw result.error;
+msg("productMessage","تم حفظ المنتج بنجاح.",true);
+resetProductForm();
+await loadProducts();
+}catch(error){
+console.error(error);
+msg("productMessage","خطأ: "+error.message);
+}
+}
 
 async function loadProducts(){
-
-  const container =
-  document.getElementById(
-    "products"
-  );
-
-  container.innerHTML =
-  "Chargement...";
-
-
-  const {
-    data,
-    error
-  } =
-  await supabaseClient
-  .from("products")
-  .select("*")
-  .order("id",{
-    ascending:true
-  });
-
-
-  if(error){
-
-    container.innerHTML =
-    "<p>Erreur de chargement.</p>";
-
-    console.error(error);
-
-    return;
-  }
-
-
-  if(!data || data.length===0){
-
-    container.innerHTML =
-    "<p>Aucun produit.</p>";
-
-    return;
-  }
-
-
-  container.innerHTML="";
-
-
-  data.forEach(product => {
-
-    const card =
-    document.createElement("div");
-
-    card.className="product";
-
-
-    const benefits =
-    Array.isArray(product.benefits)
-    ? product.benefits.join(" • ")
-    : "";
-
-
-    let priceHTML="";
-
-
-    if(
-      product.sale_price !== null &&
-      product.sale_price !== undefined &&
-      product.sale_price !== ""
-    ){
-
-      priceHTML = `
-        <span style="
-          text-decoration:line-through;
-          color:#999;
-          font-weight:400;
-          margin-right:8px;
-        ">
-          ${Number(product.price).toLocaleString("fr-FR")} DH
-        </span>
-
-        <strong>
-          ${Number(product.sale_price).toLocaleString("fr-FR")} DH
-        </strong>
-      `;
-
-    }else{
-
-      priceHTML =
-      `${Number(product.price).toLocaleString("fr-FR")} DH`;
-    }
-
-
-    card.innerHTML = `
-
-      <img
-        src="${escapeHTML(product.image_url || "")}"
-        alt="${escapeHTML(product.name)}"
-      >
-
-      <div class="product-info">
-
-        <div class="category">
-          ${escapeHTML(product.category || "Sans groupe")}
-        </div>
-
-        <div class="product-name">
-          ${escapeHTML(product.name)}
-        </div>
-
-        <div>
-          ${escapeHTML(product.size || "")}
-        </div>
-
-        <div class="product-price">
-          ${priceHTML}
-        </div>
-
-        <div style="
-          font-size:13px;
-          color:#777;
-        ">
-          ${escapeHTML(benefits)}
-        </div>
-
-        <div class="actions">
-
-          <button
-            class="edit"
-            onclick='editProduct(${JSON.stringify(product)})'>
-            Modifier
-          </button>
-
-          <button
-            class="delete"
-            onclick="deleteProduct(${product.id})">
-            Supprimer
-          </button>
-
-        </div>
-
-      </div>
-    `;
-
-
-    container.appendChild(card);
-  });
+const box=el("products");
+box.textContent="جاري تحميل المنتجات...";
+const {data,error}=await db.from("products").select("*").order("id",{ascending:true});
+if(error){box.textContent="تعذر تحميل المنتجات: "+error.message;return;}
+box.innerHTML="";
+if(!data||!data.length){box.textContent="لا توجد منتجات.";return;}
+data.forEach(product=>{
+const card=document.createElement("div");
+card.className="product";
+const img=document.createElement("img");
+img.src=product.image_url||"";
+img.alt=product.name||"";
+const info=document.createElement("div");
+info.className="product-info";
+info.innerHTML=`
+<div class="product-name">${escapeHTML(product.name)}</div>
+<div>${escapeHTML(product.category||"")}</div>
+<div class="product-price">${Number(product.price||0)} DH</div>
+<div class="actions">
+<button class="edit">تعديل</button>
+<button class="delete">حذف</button>
+</div>`;
+info.querySelector(".edit").onclick=()=>editProduct(product);
+info.querySelector(".delete").onclick=()=>deleteProduct(product.id);
+card.append(img,info);
+box.appendChild(card);
+});
 }
 
-
-function editProduct(product){
-
-  showForm(product);
+function editProduct(p){
+el("productId").value=p.id;
+el("name").value=p.name||"";
+el("price").value=p.price||"";
+el("salePrice").value=p.sale_price??"";
+el("category").value=p.category||"";
+el("size").value=p.size||"";
+el("imageUrl").value=p.image_url||"";
+el("benefits").value=Array.isArray(p.benefits)?p.benefits.join("\n"):"";
+el("productFormTitle").textContent="تعديل المنتج";
+el("productPreview").src=p.image_url||"";
+el("productPreview").classList.toggle("hidden",!p.image_url);
+el("imageFile").value="";
+selectedProductFile=null;
+window.scrollTo({top:0,behavior:"smooth"});
 }
-
 
 async function deleteProduct(id){
-
-  if(
-    !confirm(
-      "Voulez-vous vraiment supprimer ce produit ?"
-    )
-  ){
-
-    return;
-  }
-
-
-  const {
-    error
-  } =
-  await supabaseClient
-  .from("products")
-  .delete()
-  .eq("id",id);
-
-
-  if(error){
-
-    alert(
-      "Erreur : " +
-      error.message
-    );
-
-    console.error(error);
-
-    return;
-  }
-
-
-  loadProducts();
+if(!confirm("هل تريد حذف هذا المنتج؟"))return;
+const {error}=await db.from("products").delete().eq("id",id);
+if(error){alert("خطأ: "+error.message);return;}
+loadProducts();
 }
 
+/* ADS */
 
-/* =========================
-   SECURITY HTML
-========================= */
+el("adFile").addEventListener("change",()=>{
+const file=el("adFile").files[0];
+selectedAdFile=file||null;
+if(!file)return;
+const valid=file.type.startsWith("image/")||["video/mp4","video/webm","video/ogg"].includes(file.type);
+if(!valid||file.size>50*1024*1024){
+alert("اختر صورة أو فيديو MP4/WebM/OGG لا يتجاوز 50 ميغابايت.");
+el("adFile").value="";
+selectedAdFile=null;
+return;
+}
+const url=URL.createObjectURL(file);
+el("adPreviewBox").classList.remove("hidden");
+el("adImagePreview").classList.toggle("hidden",!file.type.startsWith("image/"));
+el("adVideoPreview").classList.toggle("hidden",!file.type.startsWith("video/"));
+if(file.type.startsWith("image/"))el("adImagePreview").src=url;
+else el("adVideoPreview").src=url;
+});
 
-function escapeHTML(value){
-
-  return String(value ?? "")
-  .replace(/&/g,"&amp;")
-  .replace(/</g,"&lt;")
-  .replace(/>/g,"&gt;")
-  .replace(/"/g,"&quot;")
-  .replace(/'/g,"&#039;");
+async function loadAd(){
+el("currentAd").textContent="جاري تحميل الإعلان...";
+const {data,error}=await db.from("site_ads").select("*").eq("id",1).maybeSingle();
+if(error){el("currentAd").textContent="تعذر تحميل الإعلان: "+error.message;return;}
+currentAdData=data;
+if(!data||!data.media_url){
+el("currentAd").textContent="لا يوجد إعلان محفوظ حالياً.";
+return;
+}
+el("currentAd").innerHTML=
+"الإعلان الحالي: "+(data.media_type==="video"?"فيديو":"صورة")+" — "+
+(data.active?"ظاهر للزوار":"مخفي حالياً");
+el("adPreviewBox").classList.remove("hidden");
+el("adImagePreview").classList.toggle("hidden",data.media_type!=="image");
+el("adVideoPreview").classList.toggle("hidden",data.media_type!=="video");
+if(data.media_type==="image")el("adImagePreview").src=data.media_url;
+if(data.media_type==="video")el("adVideoPreview").src=data.media_url;
 }
 
+async function saveAd(){
+msg("adMessage","");
+if(!selectedAdFile){
+msg("adMessage","اختر صورة أو فيديو أولاً.");
+return;
+}
+try{
+msg("adMessage","جاري رفع الإعلان...");
+const ext=(selectedAdFile.name.split(".").pop()||"bin").toLowerCase();
+const path="ads/"+crypto.randomUUID()+"."+ext;
+const {error:uploadError}=await db.storage.from("site-media").upload(path,selectedAdFile,{
+upsert:false,contentType:selectedAdFile.type,cacheControl:"3600"
+});
+if(uploadError)throw uploadError;
+const url=db.storage.from("site-media").getPublicUrl(path).data.publicUrl;
+const media_type=selectedAdFile.type.startsWith("video/")?"video":"image";
+const {error}=await db.from("site_ads").upsert({
+id:1,media_url:url,media_type,active:true,updated_at:new Date().toISOString()
+},{onConflict:"id"});
+if(error)throw error;
+selectedAdFile=null;
+el("adFile").value="";
+msg("adMessage","تم حفظ الإعلان وإظهاره بنجاح.",true);
+await loadAd();
+}catch(error){
+console.error(error);
+msg("adMessage","تعذر حفظ الإعلان: "+error.message);
+}
+}
+
+async function toggleAd(){
+if(!currentAdData||!currentAdData.media_url){
+msg("adMessage","لا يوجد إعلان لتغيير حالته.");
+return;
+}
+const {error}=await db.from("site_ads").update({active:!currentAdData.active}).eq("id",1);
+if(error){msg("adMessage","خطأ: "+error.message);return;}
+msg("adMessage","تم تغيير حالة الإعلان.",true);
+loadAd();
+}
+
+async function deleteAd(){
+if(!confirm("هل تريد حذف الإعلان من الموقع؟"))return;
+const {error}=await db.from("site_ads").upsert({
+id:1,media_url:null,media_type:null,active:false,updated_at:new Date().toISOString()
+},{onConflict:"id"});
+if(error){msg("adMessage","خطأ: "+error.message);return;}
+selectedAdFile=null;
+el("adFile").value="";
+msg("adMessage","تم حذف الإعلان من الموقع.",true);
+loadAd();
+}
+
+/* REVIEWS */
+
+async function loadReviews(){
+const box=el("reviews");
+box.textContent="جاري تحميل التقييمات...";
+msg("reviewsMessage","");
+const {data,error}=await db.from("customer_reviews").select("*").order("created_at",{ascending:false});
+if(error){
+box.textContent="تعذر تحميل التقييمات: "+error.message;
+console.error(error);
+return;
+}
+box.innerHTML="";
+if(!data||!data.length){box.textContent="لا توجد تقييمات حالياً.";return;}
+data.forEach(review=>{
+const card=document.createElement("div");
+card.className="review";
+const date=review.created_at?new Date(review.created_at).toLocaleString("ar-MA"):"";
+card.innerHTML=`
+<div class="review-name">${escapeHTML(review.customer_name)}</div>
+<div class="stars">${"★".repeat(Number(review.rating)||0)}${"☆".repeat(5-(Number(review.rating)||0))}</div>
+<div class="review-date">${escapeHTML(date)}</div>
+<div class="review-comment">${escapeHTML(review.comment)}</div>
+<div class="status">${review.visible?"ظاهر للزوار":"مخفي عن الزوار"}</div>
+<div class="actions">
+<button class="toggle">${review.visible?"إخفاء":"إظهار"}</button>
+<button class="delete">حذف نهائي</button>
+</div>`;
+card.querySelector(".toggle").onclick=()=>setReviewVisibility(review.id,!review.visible);
+card.querySelector(".delete").onclick=()=>deleteReview(review.id);
+box.appendChild(card);
+});
+}
+
+async function setReviewVisibility(id,visible){
+const {error}=await db.from("customer_reviews").update({visible}).eq("id",id);
+if(error){msg("reviewsMessage","تعذر تغيير حالة التقييم: "+error.message);return;}
+msg("reviewsMessage","تم تحديث التقييم.",true);
+loadReviews();
+}
+
+async function deleteReview(id){
+if(!confirm("هل تريد حذف هذا التقييم نهائياً؟"))return;
+const {error}=await db.from("customer_reviews").delete().eq("id",id);
+if(error){msg("reviewsMessage","تعذر حذف التقييم: "+error.message);return;}
+msg("reviewsMessage","تم حذف التقييم.",true);
+loadReviews();
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+if(event==="SIGNED_OUT")showLogin();
+});
 
 checkSession();
-
 </script>
-
 </body>
 </html>
